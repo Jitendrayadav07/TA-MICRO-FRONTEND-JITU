@@ -1,12 +1,21 @@
 import { useLocation } from 'react-router-dom';
-import { pageInfoService } from '../services/pageInfoService';
 
-// Custom hook for managing page information
-export const usePageInfo = () => {
+// Custom hook for managing page information using shared service
+export const usePageInfo = (atoms) => {
   const location = useLocation();
   
-  const pageInfo = pageInfoService.getPageInfo(location.pathname);
-  const isDashboard = pageInfoService.isDashboardPage(location.pathname);
+  if (!atoms || !atoms.pageInfoService) {
+    // Fallback if service not available
+    return {
+      title: 'Integriti',
+      subtitle: 'Policy Management & Compliance Platform',
+      isDashboard: false,
+      pathname: location.pathname
+    };
+  }
+  
+  const pageInfo = atoms.pageInfoService.getPageInfo(location.pathname, 'integriti');
+  const isDashboard = atoms.pageInfoService.isDashboardPage(location.pathname, 'integriti');
   
   return {
     title: pageInfo.title,

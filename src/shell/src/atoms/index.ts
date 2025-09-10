@@ -33,3 +33,13 @@ export { Badge, badgeVariants } from "./badge";
 
 // Re-export commonly used types
 export type { VariantProps } from "class-variance-authority";
+
+// Shared components
+export { default as ModuleHeader } from "../components/ModuleHeader";
+export { default as LoadingSpinner } from "../components/LoadingSpinner";
+
+// Services
+export { pageInfoService } from "../services/pageInfoService";
+
+// Hooks (for micro frontends to use)
+export { usePageInfo } from "../hooks/usePageInfo";

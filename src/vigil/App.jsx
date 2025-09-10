@@ -1,78 +1,75 @@
 import React, { Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 
 function App() {
-  const location = useLocation();
-  
   // Import atoms from Shell via Module Federation
   const [atoms, setAtoms] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(null);
   
   React.useEffect(() => {
     const loadAtoms = async () => {
       try {
+        setLoading(true);
+        setError(null);
         const atomsModule = await import('shell/atoms');
         setAtoms(atomsModule);
-      } catch (error) {
-        console.error('Failed to load shell atoms:', error);
+      } catch (err) {
+        setError(err);
+        console.error('Failed to load shell atoms:', err);
+      } finally {
+        setLoading(false);
       }
     };
     
     loadAtoms();
   }, []);
 
-  // Get current page info for header
-  const getPageInfo = () => {
-    const path = location.pathname;
-    if (path === '/vigil' || path === '/vigil/') {
-      return { title: 'Vigil Dashboard from micro frontend', subtitle: 'Security Monitoring & Threat Detection Overview' };
-    }
-    if (path.includes('/monitoring')) {
-      return { title: 'Security Monitoring', subtitle: 'Real-time security monitoring and alerts' };
-    }
-    if (path.includes('/alerts')) {
-      return { title: 'Security Alerts', subtitle: 'Manage and respond to security alerts' };
-    }
-    if (path.includes('/surveillance')) {
-      return { title: 'Surveillance', subtitle: 'Video surveillance and monitoring systems' };
-    }
-    if (path.includes('/security-events')) {
-      return { title: 'Security Events', subtitle: 'Track and analyze security events' };
-    }
-    return { title: 'Vigil', subtitle: 'Security Monitoring & Threat Detection Platform' };
-  };
-
-  const pageInfo = getPageInfo();
-
-  if (!atoms) {
+  // Handle loading state
+  if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
           <div className="text-gray-600">Loading shared components...</div>
         </div>
       </div>
     );
   }
 
-  const { Card, CardHeader, CardContent, Badge, Button } = atoms;
+  // Handle error state
+  if (error) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-center">
+          <div className="text-red-600 text-lg mb-2">Error Loading Components</div>
+          <p className="text-gray-600">Failed to load shared components. Please refresh the page.</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Extract shared components and hooks from atoms
+  const { ModuleHeader, Card, CardHeader, CardContent, Badge, Button, usePageInfo } = atoms;
+  
+  // Use shared hook for page info
+  const { title, subtitle } = usePageInfo(atoms, 'vigil');
+
+  // Handle settings click
+  const handleSettingsClick = () => {
+    console.log('Settings clicked');
+    // Add settings logic here
+  };
 
   return (
     <div className="vigil-module">
-      {/* Module-specific header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">{pageInfo.title}</h1>
-            <p className="text-sm text-gray-600 mt-1">{pageInfo.subtitle}</p>
-          </div>
-          <div className="flex items-center space-x-3">
-            <Badge className="bg-red-100 text-red-800 border-red-200">Monitoring</Badge>
-            <Button variant="outline" size="sm">
-              Settings
-            </Button>
-          </div>
-        </div>
-      </div>
+      {/* Module-specific header using shared component */}
+      <ModuleHeader
+        title={title}
+        subtitle={subtitle}
+        status="Monitoring"
+        onSettingsClick={handleSettingsClick}
+      />
 
       {/* Module content */}
       <div className="p-6">

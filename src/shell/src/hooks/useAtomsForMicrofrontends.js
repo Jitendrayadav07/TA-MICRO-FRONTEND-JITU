@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import { atomsService } from '../services/atomsService';
 
-// Custom hook for managing shell atoms
+// Hook for micro frontends to load shell atoms via Module Federation
 export const useAtoms = () => {
   const [atoms, setAtoms] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -12,11 +11,11 @@ export const useAtoms = () => {
       try {
         setLoading(true);
         setError(null);
-        const loadedAtoms = await atomsService.loadAtoms();
-        setAtoms(loadedAtoms);
+        const atomsModule = await import('shell/atoms');
+        setAtoms(atomsModule);
       } catch (err) {
         setError(err);
-        console.error('Failed to load atoms:', err);
+        console.error('Failed to load shell atoms:', err);
       } finally {
         setLoading(false);
       }

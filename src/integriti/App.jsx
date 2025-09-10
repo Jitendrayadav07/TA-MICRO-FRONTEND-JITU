@@ -1,14 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 
-// Hooks
-import { useAtoms } from './src/hooks/useAtoms';
-import { usePageInfo } from './src/hooks/usePageInfo';
-
-// Components
-import ModuleHeader from './src/components/ModuleHeader';
-import LoadingSpinner from './src/components/LoadingSpinner';
-
 // Pages
 import Dashboard from './src/pages/Dashboard';
 import PolicyGeneratorForm from './src/components/PolicyGeneratorForm';
@@ -18,12 +10,43 @@ import InternalAudit from './src/pages/InternalAudit';
 import UserManagement from './src/pages/UserManagement';
 
 function App() {
-  const { atoms, loading, error } = useAtoms();
-  const { title, subtitle } = usePageInfo();
+  // Import atoms from Shell via Module Federation
+  const [atoms, setAtoms] = React.useState(null);
+  const [loading, setLoading] = React.useState(true);
+  const [error, setError] = React.useState(null);
+  
+  React.useEffect(() => {
+    const loadAtoms = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const atomsModule = await import('shell/atoms');
+        setAtoms(atomsModule);
+      } catch (err) {
+        setError(err);
+        console.error('Failed to load shell atoms:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    loadAtoms();
+  }, []);
 
   // Handle loading state
   if (loading) {
-    return <LoadingSpinner message="Loading shared components..." />;
+    const { LoadingSpinner } = atoms || {};
+    if (LoadingSpinner) {
+      return <LoadingSpinner message="Loading shared components..." />;
+    }
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading shared components...</p>
+        </div>
+      </div>
+    );
   }
 
   // Handle error state
@@ -38,6 +61,12 @@ function App() {
     );
   }
 
+  // Extract shared components and hooks from atoms
+  const { ModuleHeader, LoadingSpinner, usePageInfo } = atoms;
+  
+  // Use shared hook for page info
+  const { title, subtitle } = usePageInfo(atoms, 'integriti');
+
   // Handle settings click
   const handleSettingsClick = () => {
     console.log('Settings clicked');
@@ -46,7 +75,7 @@ function App() {
 
   return (
     <div className="integriti-module">
-      {/* Module-specific header */}
+      {/* Module-specific header using shared component */}
       <ModuleHeader
         title={title}
         subtitle={subtitle}
