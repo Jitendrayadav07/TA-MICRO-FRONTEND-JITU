@@ -1,0 +1,26 @@
+{
+  "name": "truearmor-microfrontend",
+  "version": "1.0.0",
+  "description": "True Microfrontend Architecture with Module Federation",
+  "private": true,
+  "scripts": {
+    "dev": "npm run start:shell",
+    "start:shell": "cd shell && npm start",
+    "start:integriti": "cd integriti && npm start",
+    "start:vigil": "cd vigil && npm start",
+    "install:all": "npm run install:shell && npm run install:modules",
+    "install:shell": "cd shell && npm install",
+    "install:modules": "cd integriti && npm install && cd ../vigil && npm install",
+    "build:all": "npm run build:modules && npm run build:shell",
+    "build:shell": "cd shell && npm run build",
+    "build:modules": "cd integriti && npm run build && cd ../vigil && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "workspaces": [
+    "shell",
+    "integriti",
+    "vigil"
+  ]
+}

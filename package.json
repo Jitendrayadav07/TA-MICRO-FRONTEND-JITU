@@ -1,0 +1,59 @@
+{
+  "name": "truearmor-microfrontend-workspace",
+  "version": "1.0.0",
+  "description": "TrueArmor Microfrontend Architecture - Workspace Manager",
+  "private": true,
+  "workspaces": [
+    "src/shell",
+    "src/integriti",
+    "src/vigil",
+    "src/clarity",
+    "src/watchdog",
+    "src/company",
+    "src/finance"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:shell\" \"npm run dev:integriti\" \"npm run dev:vigil\" \"npm run dev:clarity\" \"npm run dev:watchdog\" \"npm run dev:company\" \"npm run dev:finance\"",
+    "dev:shell": "cd src/shell && npm run dev",
+    "dev:integriti": "cd src/integriti && npm run dev",
+    "dev:vigil": "cd src/vigil && npm run dev",
+    "dev:clarity": "cd src/clarity && npm run dev",
+    "dev:watchdog": "cd src/watchdog && npm run dev",
+    "dev:company": "cd src/company && npm run dev",
+    "dev:finance": "cd src/finance && npm run dev",
+    "install:all": "npm install && npm run install:shell && npm run install:modules",
+    "install:shell": "cd src/shell && npm install",
+    "install:modules": "npm run install:integriti && npm run install:vigil && npm run install:clarity && npm run install:watchdog && npm run install:company && npm run install:finance",
+    "install:integriti": "cd src/integriti && npm install",
+    "install:vigil": "cd src/vigil && npm install",
+    "install:clarity": "cd src/clarity && npm install",
+    "install:watchdog": "cd src/watchdog && npm install",
+    "install:company": "cd src/company && npm install",
+    "install:finance": "cd src/finance && npm install",
+    "build:all": "npm run build:shell && npm run build:modules",
+    "build:shell": "cd src/shell && npm run build",
+    "build:modules": "npm run build:integriti && npm run build:vigil && npm run build:clarity && npm run build:watchdog && npm run build:company && npm run build:finance",
+    "build:integriti": "cd src/integriti && npm run build",
+    "build:vigil": "cd src/vigil && npm run build",
+    "build:clarity": "cd src/clarity && npm run build",
+    "build:watchdog": "cd src/watchdog && npm run build",
+    "build:company": "cd src/company && npm run build",
+    "build:finance": "cd src/finance && npm run build",
+    "clean": "npm run clean:shell && npm run clean:modules",
+    "clean:shell": "cd src/shell && rm -rf node_modules dist",
+    "clean:modules": "npm run clean:integriti && npm run clean:vigil && npm run clean:clarity && npm run clean:watchdog && npm run clean:company && npm run clean:finance",
+    "clean:integriti": "cd src/integriti && rm -rf node_modules dist",
+    "clean:vigil": "cd src/vigil && rm -rf node_modules dist",
+    "clean:clarity": "cd src/clarity && rm -rf node_modules dist",
+    "clean:watchdog": "cd src/watchdog && rm -rf node_modules dist",
+    "clean:company": "cd src/company && rm -rf node_modules dist",
+    "clean:finance": "cd src/finance && rm -rf node_modules dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
