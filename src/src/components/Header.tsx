@@ -71,7 +71,7 @@ function Header() {
       };
     } else if (path.startsWith("/integriti")) {
       return {
-        title: "Integriti Dashboard",
+        title: "Integriti Dashboards",
         subtitle:
           "Comprehensive policy management and compliance platform",
         action: null,

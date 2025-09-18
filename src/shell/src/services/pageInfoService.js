@@ -4,7 +4,7 @@ class PageInfoService {
     this.moduleConfigs = {
       integriti: {
         '/integriti': {
-          title: 'Integriti Dashboard',
+          title: 'Integriti Dashboards',
           subtitle: 'Policy Management & Compliance Overview',
           isDashboard: true
         },

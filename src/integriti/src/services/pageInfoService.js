@@ -3,7 +3,7 @@ class PageInfoService {
   constructor() {
     this.pageConfig = {
       '/integriti': {
-        title: 'Integriti Dashboard',
+        title: 'Integriti Dashboards',
         subtitle: 'Policy Management & Compliance Overview',
         isDashboard: true
       },
